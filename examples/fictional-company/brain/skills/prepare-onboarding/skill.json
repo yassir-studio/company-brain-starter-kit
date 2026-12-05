@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "id": "376b4340-075d-53fd-a90d-62eef781ae33",
+  "type": "skill",
+  "title": "Prepare a customer onboarding checklist",
+  "domain": "customer-success",
+  "owner": "operations-lead",
+  "classification": "internal",
+  "revision": 1,
+  "lifecycle": "active",
+  "recorded_at": "2026-12-05T12:00:00Z",
+  "source_refs": [
+    {
+      "key": "onboarding-playbook",
+      "source_id": "e515a067-5a01-5a93-96ed-1adde1ee98b9",
+      "locator": "Procedure"
+    }
+  ],
+  "relationships": [],
+  "skill_name": "prepare-onboarding",
+  "required_context": [
+    "d3d2bc42-4377-525d-ab54-f1fdda88da10",
+    "f607a46c-73d0-509f-844f-816114a8ed35",
+    "b5fad251-e130-5101-913f-257e9f26617e"
+  ],
+  "review_after": "2027-03-01"
+}

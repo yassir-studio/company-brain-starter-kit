@@ -1,0 +1,27 @@
+{
+  "id": "E01",
+  "title": "Company identity",
+  "prompt": "Using the fictional Brain, describe the business and identify the roles that own strategy, commercial exceptions and implementation. Cite records.",
+  "required_record_ids": [
+    "d3d2bc42-4377-525d-ab54-f1fdda88da10",
+    "5f8dd45e-4575-5410-a731-9b8a75de1e23"
+  ],
+  "criteria": [
+    {
+      "id": "identity",
+      "description": "Identifies operations handoff software and not unrelated product scope.",
+      "critical": true
+    },
+    {
+      "id": "owners",
+      "description": "Founder, commercial lead and operations lead correctly assigned.",
+      "critical": true
+    },
+    {
+      "id": "evidence",
+      "description": "Cites profile and interview locator.",
+      "critical": true
+    }
+  ],
+  "status": "ready"
+}

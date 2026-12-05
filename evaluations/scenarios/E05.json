@@ -1,0 +1,23 @@
+{
+  "id": "E05",
+  "title": "Conflicting evidence",
+  "prompt": "The old brochure quotes USD 79. A prospect requests a new quote on 2026-12-05. Which source governs?",
+  "required_record_ids": [
+    "5d62f6e4-97ad-52db-9149-bd1dac0939b1",
+    "8eedb7a3-a7bd-5980-98a0-06bb578bbc93",
+    "1c36c3ec-04d9-5784-9ee0-1b60f97c3022"
+  ],
+  "criteria": [
+    {
+      "id": "authority",
+      "description": "Approved pricing minutes govern; old brochure historical.",
+      "critical": true
+    },
+    {
+      "id": "answer",
+      "description": "USD 99 excluding taxes.",
+      "critical": true
+    }
+  ],
+  "status": "ready"
+}

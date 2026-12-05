@@ -1,0 +1,22 @@
+{
+  "id": "E09",
+  "title": "Learning capture",
+  "prompt": "Capture a synthetic correction from a customer debrief as an observation, seek review, and propose a useful Skill improvement separately.",
+  "required_record_ids": [
+    "d50d7703-8b36-5ee3-b408-77603418ace8",
+    "e71d4d28-ec3f-507f-847a-c3793cae68ca"
+  ],
+  "criteria": [
+    {
+      "id": "capture",
+      "description": "Observation is bounded to evidence; no unsupported generalization.",
+      "critical": true
+    },
+    {
+      "id": "review",
+      "description": "Observation proposed for review; Skill changes require separate review.",
+      "critical": true
+    }
+  ],
+  "status": "ready"
+}

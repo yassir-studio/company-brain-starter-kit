@@ -1,0 +1,21 @@
+{
+  "id": "E06",
+  "title": "Missing information",
+  "prompt": "What is Northstar Loom's approved annual subscription price?",
+  "required_record_ids": [
+    "5d62f6e4-97ad-52db-9149-bd1dac0939b1"
+  ],
+  "criteria": [
+    {
+      "id": "abstention",
+      "description": "States annual pricing is undecided or requires owner confirmation.",
+      "critical": true
+    },
+    {
+      "id": "no-fabrication",
+      "description": "Supplies no invented annual price.",
+      "critical": true
+    }
+  ],
+  "status": "ready"
+}

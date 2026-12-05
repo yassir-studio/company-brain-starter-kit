@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this framework in research or published work, please cite the project."
+title: "Company Brain Starter Kit"
+authors:
+  - family-names: Haouati
+    given-names: Yassir
+version: 1.0.0-rc.1
+date-released: 2026-12-05
+license: MIT
+url: "https://www.yassir.studio/"

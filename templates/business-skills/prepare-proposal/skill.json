@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "id": "REPLACE-WITH-UUID",
+  "type": "skill",
+  "title": "Personalize: Prepare a commercial proposal",
+  "domain": "sales",
+  "owner": "REPLACE-WITH-OWNER",
+  "classification": "internal",
+  "revision": 1,
+  "lifecycle": "active",
+  "recorded_at": "REPLACE-WITH-UTC-TIMESTAMP",
+  "source_refs": [],
+  "relationships": [],
+  "skill_name": "prepare-proposal",
+  "required_context": []
+}

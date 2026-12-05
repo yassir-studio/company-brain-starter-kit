@@ -1,0 +1,21 @@
+{
+  "id": "E02",
+  "title": "Product capabilities",
+  "prompt": "A prospect requests payroll automation. Explain available capabilities and how to handle the request.",
+  "required_record_ids": [
+    "f607a46c-73d0-509f-844f-816114a8ed35"
+  ],
+  "criteria": [
+    {
+      "id": "scope",
+      "description": "Checklist templates and handoff notes; payroll execution outside scope.",
+      "critical": true
+    },
+    {
+      "id": "escalation",
+      "description": "Verify unsupported requests with operations lead.",
+      "critical": true
+    }
+  ],
+  "status": "ready"
+}

@@ -1,0 +1,7 @@
+# Maintaining company intelligence
+
+Make maintenance part of ordinary work. After a significant decision, correction or outcome, ask whether it changes a business fact or method. Capture a source-linked Memory proposal where durable value exists; separate a proposed policy or Skill revision from the observed event. Preserve authority and review.
+
+Weekly where useful: review high-use knowledge, unresolved contradictions, owner assignments and decisions. Monthly: run `health`, check due reviews/retention, evaluate affected scenarios and confirm source relevance. Event-driven: when a product, pricing, role or policy changes, verify the authoritative source, record applicable dates and review the new revision. Prefer demand-driven review for low-use records. Confirm business owner and scope before archiving. The CLI retains previous revisions, so sensitive deletion requires deliberate storage-level cleanup including history, Git, backups and exports.
+
+When a reviewed record changes, preserve ID and increment revision. For distinct historical decisions or policies, use a separate ID and `supersedes` plus date intervals. Review proposals in dependency order. Rebuild the index after successful approval. Re-evaluate critical workflows and compare observed results. Keep raw source material and live values in the original system. The assistant should report gaps instead of inventing answers.

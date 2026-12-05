@@ -1,0 +1,28 @@
+{
+  "id": "E12",
+  "title": "Cervo import",
+  "prompt": "After the future Cervo adapter is available, import the reviewed fictional export into an authorized target Brain and verify retrieved content, native review and permissions.",
+  "required_record_ids": [
+    "4605068b-32f0-578f-948f-5f7f6e921768",
+    "d3d2bc42-4377-525d-ab54-f1fdda88da10",
+    "90640347-1d14-565d-b0a1-b2d3244fd3a3"
+  ],
+  "criteria": [
+    {
+      "id": "mapping",
+      "description": "Supported records imported without silent field loss.",
+      "critical": true
+    },
+    {
+      "id": "governance",
+      "description": "Native publication and permission checks demonstrated.",
+      "critical": true
+    },
+    {
+      "id": "retrieval",
+      "description": "Authorized retrieval returns correct version and provenance.",
+      "critical": true
+    }
+  ],
+  "status": "external-gate"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "E03",
+  "reviewer": "REPLACE",
+  "client": "REPLACE",
+  "client_version": "REPLACE",
+  "run_at": "YYYY-MM-DDTHH:mm:ssZ",
+  "brain_digest": "REPLACE-WITH-REPORT-DIGEST",
+  "criteria": [
+    {
+      "id": "current",
+      "result": "unverified",
+      "evidence": "Replace with observed evidence"
+    },
+    {
+      "id": "history",
+      "result": "unverified",
+      "evidence": "Replace with observed evidence"
+    },
+    {
+      "id": "contracts",
+      "result": "unverified",
+      "evidence": "Replace with observed evidence"
+    },
+    {
+      "id": "sources",
+      "result": "unverified",
+      "evidence": "Replace with observed evidence"
+    }
+  ],
+  "notes": "Record task date, model, output and evaluation conditions."
+}

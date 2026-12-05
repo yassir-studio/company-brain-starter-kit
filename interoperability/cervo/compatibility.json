@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "export_version": "1.0",
+  "kit_version": "1.0.0-rc.1",
+  "native_cervo_status": "pending-verification",
+  "verified": "local portable export and verification only",
+  "native_fields": null,
+  "external_gates": [
+    "native schema mapping",
+    "authorized import",
+    "deduplication and conflicts",
+    "native review and publication",
+    "authorized MCP retrieval and access denial"
+  ]
+}

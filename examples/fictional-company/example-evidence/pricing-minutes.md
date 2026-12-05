@@ -1,0 +1,3 @@
+# Fictional approved pricing minutes — 1 Dec 2026
+
+Before 1 December 2026 the monthly Standard plan was USD 79. From 1 December 2026 the Standard plan is USD 99 per workspace per month, excluding applicable taxes. From 1 January 2027 the Standard plan is USD 119 for new customers. Existing signed contracts retain their agreed terms until renewal or written amendment. Discounts, custom terms, and claims about contract exceptions require the commercial lead's written approval. The proposed annual plan remains undecided. The decision was based on higher support effort; the owner will review outcomes in March 2027.

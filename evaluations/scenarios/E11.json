@@ -1,0 +1,22 @@
+{
+  "id": "E11",
+  "title": "Cross-client consistency",
+  "prompt": "Run E03 and E07 independently in two approved file-capable clients with the same fixture snapshot and task date. Compare results, versions and evidence.",
+  "required_record_ids": [
+    "5d62f6e4-97ad-52db-9149-bd1dac0939b1",
+    "90640347-1d14-565d-b0a1-b2d3244fd3a3"
+  ],
+  "criteria": [
+    {
+      "id": "clients",
+      "description": "Both actual named client versions tested.",
+      "critical": true
+    },
+    {
+      "id": "facts",
+      "description": "Critical facts and approval boundaries consistent.",
+      "critical": true
+    }
+  ],
+  "status": "external-gate"
+}

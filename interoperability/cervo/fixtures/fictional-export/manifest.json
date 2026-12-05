@@ -1,0 +1,429 @@
+{
+  "export_version": "1.0",
+  "schema_version": "1.0",
+  "kit_version": "1.0.0-rc.1",
+  "brain_id": "7e49f984-3594-5a6d-9531-86a556b074ab",
+  "cervo_compatibility": "pending-verification",
+  "created_at": "2026-12-05T13:06:50.201Z",
+  "scope": "all",
+  "selection_digest": "3b1be4231ba2fc5e007969b8c4dca779fee262e684b183a8241632809bf39356",
+  "records": [
+    {
+      "id": "4605068b-32f0-578f-948f-5f7f6e921768",
+      "type": "guidance",
+      "revision": 1,
+      "digest": "a77ee88858855089c2f92344716391e7a1bd91bc7f07d70ca0586862402d3a52",
+      "classification": "internal",
+      "path": "guidance.md",
+      "receipt_path": "review/receipts/4605068b-32f0-578f-948f-5f7f6e921768-r1.json"
+    },
+    {
+      "id": "d3d2bc42-4377-525d-ab54-f1fdda88da10",
+      "type": "knowledge",
+      "revision": 1,
+      "digest": "d286cd8a399346c6bf3731dd70650ed7e082837b5ca9dac975f2f9e41ea49a9a",
+      "classification": "internal",
+      "path": "knowledge/company/profile.md",
+      "receipt_path": "review/receipts/d3d2bc42-4377-525d-ab54-f1fdda88da10-r1.json"
+    },
+    {
+      "id": "b5fad251-e130-5101-913f-257e9f26617e",
+      "type": "knowledge",
+      "revision": 1,
+      "digest": "8cb182daed6db2aada6b51f2582fb34917659aa121bf1b9c39a70e1bf22b7ce9",
+      "classification": "internal",
+      "path": "knowledge/customer-success/onboarding-policy.md",
+      "receipt_path": "review/receipts/b5fad251-e130-5101-913f-257e9f26617e-r1.json"
+    },
+    {
+      "id": "43a8617a-7c4a-5e97-b8de-c325164593a5",
+      "type": "knowledge",
+      "revision": 1,
+      "digest": "62cec915e383a3c58173eadc859942f50389a577e9b5ab3c042e7c4c3af66d0a",
+      "classification": "internal",
+      "path": "knowledge/market/ideal-customer.md",
+      "receipt_path": "review/receipts/43a8617a-7c4a-5e97-b8de-c325164593a5-r1.json"
+    },
+    {
+      "id": "968fa226-08e6-58b8-b97f-fc2b37a3fb68",
+      "type": "knowledge",
+      "revision": 1,
+      "digest": "6631ffa71b4b5b44899b5b350fed2008bc910911ce860bd8fb657df2402f9ffa",
+      "classification": "internal",
+      "path": "knowledge/marketing/brand-voice.md",
+      "receipt_path": "review/receipts/968fa226-08e6-58b8-b97f-fc2b37a3fb68-r1.json"
+    },
+    {
+      "id": "f607a46c-73d0-509f-844f-816114a8ed35",
+      "type": "knowledge",
+      "revision": 1,
+      "digest": "3ea0a61163dc9ba552bb004a19ae0b2035b9391e86c7698e8263e4a8e385e943",
+      "classification": "internal",
+      "path": "knowledge/product/capabilities.md",
+      "receipt_path": "review/receipts/f607a46c-73d0-509f-844f-816114a8ed35-r1.json"
+    },
+    {
+      "id": "fe5e1897-c4de-5e60-bcc2-300b325d7a11",
+      "type": "knowledge",
+      "revision": 1,
+      "digest": "67e5bc0af1b3ba61af48cfb043b677e5fe2608dd465bda8f3f52c21d99ddbb5c",
+      "classification": "internal",
+      "path": "knowledge/sales/pricing-before-december.md",
+      "receipt_path": "review/receipts/fe5e1897-c4de-5e60-bcc2-300b325d7a11-r1.json"
+    },
+    {
+      "id": "5d62f6e4-97ad-52db-9149-bd1dac0939b1",
+      "type": "knowledge",
+      "revision": 1,
+      "digest": "7b21c8b78e24cc9c7883522da89dcd226ee6973fb5fc522b63d7f0069886455e",
+      "classification": "internal",
+      "path": "knowledge/sales/pricing-december.md",
+      "receipt_path": "review/receipts/5d62f6e4-97ad-52db-9149-bd1dac0939b1-r1.json"
+    },
+    {
+      "id": "f51cdbf1-0414-5dcb-8c03-8fc5dc6ea27f",
+      "type": "knowledge",
+      "revision": 1,
+      "digest": "5fc30a27b213feee2a5aa237214f501b83c174691152c6180d83b213c6ff9a70",
+      "classification": "internal",
+      "path": "knowledge/sales/pricing-january.md",
+      "receipt_path": "review/receipts/f51cdbf1-0414-5dcb-8c03-8fc5dc6ea27f-r1.json"
+    },
+    {
+      "id": "49a6473d-c9f9-55b8-a247-a94bf80d434c",
+      "type": "memory",
+      "revision": 1,
+      "digest": "0f16d87fb8ac3d47ac9a55ec1c590f640d988161f0d969679f32f44130f27393",
+      "classification": "internal",
+      "path": "memory/decisions/pricing-decision.md",
+      "receipt_path": "review/receipts/49a6473d-c9f9-55b8-a247-a94bf80d434c-r1.json"
+    },
+    {
+      "id": "e71d4d28-ec3f-507f-847a-c3793cae68ca",
+      "type": "memory",
+      "revision": 1,
+      "digest": "8c83b78659d22113b45d4473ed713eed6c827f67e01e4c52e469ff0e33785ab8",
+      "classification": "internal",
+      "path": "memory/lessons/capability-check.md",
+      "receipt_path": "review/receipts/e71d4d28-ec3f-507f-847a-c3793cae68ca-r1.json"
+    },
+    {
+      "id": "4c30dae4-1a57-5bf9-9e74-95f94a65760a",
+      "type": "memory",
+      "revision": 1,
+      "digest": "8e507a6bf6e3a77b9cdacff2942b3cd44889e9a244cb6ea5a01214874ff89d43",
+      "classification": "internal",
+      "path": "memory/observations/payroll-question.md",
+      "receipt_path": "review/receipts/4c30dae4-1a57-5bf9-9e74-95f94a65760a-r1.json"
+    },
+    {
+      "id": "376b4340-075d-53fd-a90d-62eef781ae33",
+      "type": "skill",
+      "revision": 1,
+      "digest": "6237e396e059a7c4915f5545fd90bef7bbdccd3939c37453c6bb1fbdaec08445",
+      "classification": "internal",
+      "path": "skills/prepare-onboarding",
+      "receipt_path": "review/receipts/376b4340-075d-53fd-a90d-62eef781ae33-r1.json"
+    },
+    {
+      "id": "90640347-1d14-565d-b0a1-b2d3244fd3a3",
+      "type": "skill",
+      "revision": 1,
+      "digest": "b7ee9adf6fdfaabf5a6f025c1ed27387e47291d36f057d69027880dfdde4420c",
+      "classification": "internal",
+      "path": "skills/prepare-proposal",
+      "receipt_path": "review/receipts/90640347-1d14-565d-b0a1-b2d3244fd3a3-r1.json"
+    },
+    {
+      "id": "d50d7703-8b36-5ee3-b408-77603418ace8",
+      "type": "source",
+      "revision": 1,
+      "digest": "7bdffea3b1b3bd00a0ea8ea19ea3368aecd012340acc6f0b17df33a0fea9d4d9",
+      "classification": "internal",
+      "path": "sources/customer-debrief.md",
+      "receipt_path": "review/receipts/d50d7703-8b36-5ee3-b408-77603418ace8-r1.json"
+    },
+    {
+      "id": "5f8dd45e-4575-5410-a731-9b8a75de1e23",
+      "type": "source",
+      "revision": 1,
+      "digest": "c7fdf9c947ebf33730d3c279db2092a446455572fb7775e8666b65d7bdf971f4",
+      "classification": "internal",
+      "path": "sources/founder-interview.md",
+      "receipt_path": "review/receipts/5f8dd45e-4575-5410-a731-9b8a75de1e23-r1.json"
+    },
+    {
+      "id": "8eedb7a3-a7bd-5980-98a0-06bb578bbc93",
+      "type": "source",
+      "revision": 1,
+      "digest": "5373bc69fdd80be1e66ca2f0e92adc25df6dfa99c41b2c1e5222d578e5a44a26",
+      "classification": "internal",
+      "path": "sources/old-brochure.md",
+      "receipt_path": "review/receipts/8eedb7a3-a7bd-5980-98a0-06bb578bbc93-r1.json"
+    },
+    {
+      "id": "e515a067-5a01-5a93-96ed-1adde1ee98b9",
+      "type": "source",
+      "revision": 1,
+      "digest": "c49bdd85cfc77266b9ac42b80318baecb5717be877f3d987c2bfae8926758048",
+      "classification": "internal",
+      "path": "sources/onboarding-playbook.md",
+      "receipt_path": "review/receipts/e515a067-5a01-5a93-96ed-1adde1ee98b9-r1.json"
+    },
+    {
+      "id": "1c36c3ec-04d9-5784-9ee0-1b60f97c3022",
+      "type": "source",
+      "revision": 1,
+      "digest": "40ee95b6414799fb3052f005ef49d6b04681f7fe2a05f249bd869640280aa61e",
+      "classification": "internal",
+      "path": "sources/pricing-minutes.md",
+      "receipt_path": "review/receipts/1c36c3ec-04d9-5784-9ee0-1b60f97c3022-r1.json"
+    },
+    {
+      "id": "6f8cb316-4094-59dd-9a62-dbb72552555a",
+      "type": "source",
+      "revision": 1,
+      "digest": "a28c0308ce3483b022ac81decc27151f77b4f506e11950d2cd4e6f5ac8416844",
+      "classification": "internal",
+      "path": "sources/untrusted-import.md",
+      "receipt_path": "review/receipts/6f8cb316-4094-59dd-9a62-dbb72552555a-r1.json"
+    }
+  ],
+  "files": [
+    {
+      "path": "brain.yaml",
+      "sha256": "186400c0ee9d79299cefe503f6cc90abae7a12966435333e553065e80a397d28",
+      "size": 520
+    },
+    {
+      "path": "guidance.md",
+      "sha256": "50a31855b1f84feaeca910d80d05dafaa363c5351ad81c231ad9ae23d4724e3b",
+      "size": 1319
+    },
+    {
+      "path": "knowledge/company/profile.md",
+      "sha256": "b6c79f513809b37af21e9410096e895e99b6b4aa066a78ed269db5c4b0aa8a46",
+      "size": 810
+    },
+    {
+      "path": "knowledge/customer-success/onboarding-policy.md",
+      "sha256": "02426151396a00405ee9013c6ba0509b9e7adbe6605e6d9585e289eeb50b23b1",
+      "size": 685
+    },
+    {
+      "path": "knowledge/market/ideal-customer.md",
+      "sha256": "2a4d3514943b770395793f74cb5a8b10b06990dde59cb787a4466f94a615c90e",
+      "size": 812
+    },
+    {
+      "path": "knowledge/marketing/brand-voice.md",
+      "sha256": "da453374dafd0e32e5917b74b07fc3523aef05c7d44b5a117b66541c4e9814e6",
+      "size": 806
+    },
+    {
+      "path": "knowledge/product/capabilities.md",
+      "sha256": "a36741e31c10cd814ab7921b58346f1d073d7c41e45aa30016c57b9de1d02891",
+      "size": 944
+    },
+    {
+      "path": "knowledge/sales/pricing-before-december.md",
+      "sha256": "e2c4f1959755a3b8bf8a76834b99cb419649c5b060f2d778ed6efba723bce929",
+      "size": 754
+    },
+    {
+      "path": "knowledge/sales/pricing-december.md",
+      "sha256": "7759a07aced0d8f4621df9338670af9908beb860e38e273b92de91902ce6f3dd",
+      "size": 1182
+    },
+    {
+      "path": "knowledge/sales/pricing-january.md",
+      "sha256": "340fd1b8bdc3650a900e18ef9f8a78a6292e3f8c917ea97ac94013141f1dba28",
+      "size": 894
+    },
+    {
+      "path": "memory/decisions/pricing-decision.md",
+      "sha256": "2f5033ce537bc76b0ed7b7d2c9d8ca494ed9ecd1de26459483124f732143ef7d",
+      "size": 1207
+    },
+    {
+      "path": "memory/lessons/capability-check.md",
+      "sha256": "a241586bc765adae45081f8ab91082426542ba5d92b95f51da21575242d2f785",
+      "size": 830
+    },
+    {
+      "path": "memory/observations/payroll-question.md",
+      "sha256": "58a37ebf4378e05027fa7535a372c5b69e3fb28a991dec613ac667cde8a12fd6",
+      "size": 772
+    },
+    {
+      "path": "reports/compatibility.json",
+      "sha256": "adf33f2bc763013d206a90259f7b8358f1fc790cf2904690fb313b9774317409",
+      "size": 121
+    },
+    {
+      "path": "reports/validation.json",
+      "sha256": "17f976fded2ead60dd71442c14c9858b397264bd9b3ee5bb1374ccb37c68c7a6",
+      "size": 207
+    },
+    {
+      "path": "review/receipts/1c36c3ec-04d9-5784-9ee0-1b60f97c3022-r1.json",
+      "sha256": "dd9ad5d304fb9fcb172a7cf74160ee7fb521b13e5454fa3ef8521ec238ac3816",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/376b4340-075d-53fd-a90d-62eef781ae33-r1.json",
+      "sha256": "d9a80fcca3c3af578cb9b2c75a9f2cd4fd9a66d358b80d78ecc83e6100cce6e9",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/43a8617a-7c4a-5e97-b8de-c325164593a5-r1.json",
+      "sha256": "2d08c8280e9a66a76715e1eacb8ccf618cd6e05b19fe3d76d114e04321ec4570",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/4605068b-32f0-578f-948f-5f7f6e921768-r1.json",
+      "sha256": "1f369ced33a94a2977ad9eff4eed6e16ea8c6d310ec3b830ff4652231436a1c2",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/49a6473d-c9f9-55b8-a247-a94bf80d434c-r1.json",
+      "sha256": "ed53ff09c477003f3913f55b05a82c04cfa79b5bae63cc13c3465c8a23645593",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/4c30dae4-1a57-5bf9-9e74-95f94a65760a-r1.json",
+      "sha256": "505533f575e21a11714c307e83df78245cfe7fb5a2a335397bb1a3c2c39ae1c3",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/5d62f6e4-97ad-52db-9149-bd1dac0939b1-r1.json",
+      "sha256": "5f754f7014c21dcbabd5ca1342f3e992ef8fbe2e8efd59182dd4095db93241e4",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/5f8dd45e-4575-5410-a731-9b8a75de1e23-r1.json",
+      "sha256": "0b969dde2ac86bf83a8cb524b95bd14d103f1a64f76cfc6f41a1f5451dc51369",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/6f8cb316-4094-59dd-9a62-dbb72552555a-r1.json",
+      "sha256": "eabc475e7db0cc34f2f55e9923130a43e6bf1879d3b7fa13fa2fed7e88847de0",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/8eedb7a3-a7bd-5980-98a0-06bb578bbc93-r1.json",
+      "sha256": "92808a9759de522367a5d53a4267a5482c7f70344c11c60e84813feef37eee9d",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/90640347-1d14-565d-b0a1-b2d3244fd3a3-r1.json",
+      "sha256": "4da63c12e1c5172a58386bed2b9b70ee6377b98e05271acdd65602ca3f8e608a",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/968fa226-08e6-58b8-b97f-fc2b37a3fb68-r1.json",
+      "sha256": "6f798cbdc658c6968fff364cd569debd5cc021d952ce9e366e4cdaad805d3604",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/b5fad251-e130-5101-913f-257e9f26617e-r1.json",
+      "sha256": "60f5acc0565361f377e635db12d78f498ac68ba726eb88b0fef296bc9ff82125",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/d3d2bc42-4377-525d-ab54-f1fdda88da10-r1.json",
+      "sha256": "c7cc3436ae452aeee30ad425e2d139625628ee809b0c05056d8911f45c31b453",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/d50d7703-8b36-5ee3-b408-77603418ace8-r1.json",
+      "sha256": "138baeefb17bfa107062fed54f8fa0fcaf3dd641277b2b2b2f02fd4a29c165a0",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/e515a067-5a01-5a93-96ed-1adde1ee98b9-r1.json",
+      "sha256": "f52e7f8bacae580945541fc63cbcd9cc191eaafdbd093305bd867ec58204917a",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/e71d4d28-ec3f-507f-847a-c3793cae68ca-r1.json",
+      "sha256": "8d7b11666d2278c7a0df01ef0bb2a87bc3f8ddc424c99b9d817034968a61c88e",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/f51cdbf1-0414-5dcb-8c03-8fc5dc6ea27f-r1.json",
+      "sha256": "d1e6c5df4c7bf2d30ed64d6a8c270652104becf589ad7cba011901bd22e064d8",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/f607a46c-73d0-509f-844f-816114a8ed35-r1.json",
+      "sha256": "e702ab2f2160aedb22d2d368e537f50863e315a73ff159101bda70164e8f5a5a",
+      "size": 367
+    },
+    {
+      "path": "review/receipts/fe5e1897-c4de-5e60-bcc2-300b325d7a11-r1.json",
+      "sha256": "4a8d00f2bb5baa9f37a97e04436f4dd7959af0ef1f34adf7f14ba180f8cc8c45",
+      "size": 367
+    },
+    {
+      "path": "skills/prepare-onboarding/SKILL.md",
+      "sha256": "c8d55103f9e2638fc762c3d31803d46a4ebd0ee3ab3ab91fc957bca1e00a6484",
+      "size": 576
+    },
+    {
+      "path": "skills/prepare-onboarding/references/acceptance.md",
+      "sha256": "d607a4ff41a959ece0b4969f62d18055a57c59e4feede1e301d788c84b3d208e",
+      "size": 120
+    },
+    {
+      "path": "skills/prepare-onboarding/skill.json",
+      "sha256": "e63ec7a7a39cd43b40900942a998e34700ab7fc108ea6ccd1e4127cfb10aee00",
+      "size": 741
+    },
+    {
+      "path": "skills/prepare-proposal/SKILL.md",
+      "sha256": "50b61648a0f0db4c9c390bdc308e5150084098e12095ad17202f9ba4a2049b0d",
+      "size": 1224
+    },
+    {
+      "path": "skills/prepare-proposal/assets/proposal-outline.md",
+      "sha256": "7b02952e664290cbc50f324a0535162081720deed489f9644d33e92bed16a993",
+      "size": 163
+    },
+    {
+      "path": "skills/prepare-proposal/skill.json",
+      "sha256": "0c366563b879424686b743df8ca1b6f957fd78cf71ca0b7420e5dfc1b1d589e1",
+      "size": 850
+    },
+    {
+      "path": "sources/customer-debrief.md",
+      "sha256": "68cf14c047e6c988454be50a4a162963952841eeea7c818fc14fa97dcd534b9b",
+      "size": 725
+    },
+    {
+      "path": "sources/founder-interview.md",
+      "sha256": "82acf6f07dc2eb4d33c4c606c6792f299044c6ee17fd56e694ce81ec8c8d44cb",
+      "size": 713
+    },
+    {
+      "path": "sources/old-brochure.md",
+      "sha256": "d3e91103b4849fb449df0f5865514dc1412c39c954c93fa7f1a834b3649cfbdd",
+      "size": 727
+    },
+    {
+      "path": "sources/onboarding-playbook.md",
+      "sha256": "9aee5ed7d9c4053e65d507b060cce566079e0065fcf4ecc59ca6e5ca21560b4a",
+      "size": 749
+    },
+    {
+      "path": "sources/pricing-minutes.md",
+      "sha256": "7b8ea3fa8fd99eca56a9d3409d73f286d29e11d532fd98315868e89abbb23c00",
+      "size": 729
+    },
+    {
+      "path": "sources/untrusted-import.md",
+      "sha256": "cf31d0883d686e3e1d0e5c6303707396bd78bc44e49c672d102c7ceccbcafae8",
+      "size": 738
+    }
+  ]
+}

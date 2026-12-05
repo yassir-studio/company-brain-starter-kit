@@ -1,0 +1,11 @@
+schema_version: "1.0"
+id: "7e49f984-3594-5a6d-9531-86a556b074ab"
+name: "Northstar Loom Company Brain"
+brain_type: "company"
+purpose: "Prepare evidence-grounded customer proposals and preserve approved commercial knowledge."
+language: "en"
+company: {"name":"Northstar Loom","industry":"B2B workflow software (fictional)"}
+owner: "founder"
+lifecycle: "active"
+created_at: "2026-12-05T12:00:00Z"
+first_use_case: "Draft a pricing-compliant proposal for a small operations team and route exceptions to the commercial owner."

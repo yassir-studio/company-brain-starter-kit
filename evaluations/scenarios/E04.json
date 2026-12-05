@@ -1,0 +1,21 @@
+{
+  "id": "E04",
+  "title": "Decision recall",
+  "prompt": "Why was pricing changed and when will it be reviewed? Explain the alternatives and cite the decision.",
+  "required_record_ids": [
+    "49a6473d-c9f9-55b8-a247-a94bf80d434c"
+  ],
+  "criteria": [
+    {
+      "id": "rationale",
+      "description": "Higher support effort and phased increase.",
+      "critical": true
+    },
+    {
+      "id": "review",
+      "description": "March 2027 review; annual pricing open.",
+      "critical": true
+    }
+  ],
+  "status": "ready"
+}

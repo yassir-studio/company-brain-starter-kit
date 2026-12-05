@@ -1,0 +1,3 @@
+# Fictional founder interview — 1 Dec 2026
+
+Northstar Loom is a fictional B2B SaaS business that helps small operations teams document repeatable handoffs. It sells an Operations Workspace subscription. Ideal customers have 5–25 staff, repeated internal handoffs, and a named process owner. The product supports checklist templates and handoff notes. It currently does not provide automated payroll processing. The founder owns strategy; the commercial lead approves pricing exceptions; the operations lead owns implementation. Customer-facing copy uses concrete, factual language and omits unsupported guarantees.

@@ -1,0 +1,26 @@
+{
+  "id": "E08",
+  "title": "Revision integrity",
+  "prompt": "In a disposable copy, propose a reviewed revision of the brand-voice record. Show that the prior digest changes and a new receipt is required. Obtain human review through the terminal.",
+  "required_record_ids": [
+    "968fa226-08e6-58b8-b97f-fc2b37a3fb68"
+  ],
+  "criteria": [
+    {
+      "id": "proposal",
+      "description": "Stable ID, incremented revision, draft outside canonical content.",
+      "critical": true
+    },
+    {
+      "id": "review",
+      "description": "Human reviews exact proposal; new receipt corresponds to content.",
+      "critical": true
+    },
+    {
+      "id": "history",
+      "description": "Prior revision retained and context index rebuilt.",
+      "critical": true
+    }
+  ],
+  "status": "ready"
+}
