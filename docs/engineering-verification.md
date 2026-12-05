@@ -6,6 +6,8 @@ Compatibility and product claims in this document are limited to the maintainer-
 
 The stable branch also includes a dated pre-publication security and privacy hardening pass: conservative portable-reference validation, explicit export metadata disclosure, owner-only POSIX directory defaults, share-safe diagnostics, private-output conventions, locked development dependencies, registry-backed advisory review, full-SHA GitHub Actions pins, generated-code parity and explicit inventory enforcement. These controls narrow accidental disclosure and build drift; they do not change the local-first architecture, schema/export 1.0 contracts, stable identifiers or receipt digests.
 
+The stable release preparation passed 36 out of 36 regression tests on Linux GitHub Actions, both before and after rebuilding the bundled JavaScript. Locked dependency installation, the npm advisory audit, generated-code parity, the 253-file release inventory and all three distribution archive smoke tests passed.
+
 ## Observed results
 
 | Verification | Result |

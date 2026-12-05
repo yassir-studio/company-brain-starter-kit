@@ -10,6 +10,8 @@ The stable promotion preserves schema version 1.0, export version 1.0, all exist
 
 The stable release adds a pre-publication security and privacy hardening pass covering portable-reference validation, explicit export metadata disclosure, private storage defaults, share-safe diagnostics, ignored private outputs, locked dependency review, full-SHA CI action pins, generated-code parity and exact release-inventory enforcement. Regression coverage exercises proposal, review, validation, export and archive boundaries without changing the portable schema or hash contracts.
 
+The stable implementation passed 36/36 automated tests in Linux CI, with zero known dependency vulnerabilities reported by the dated npm audit. Release packaging and extracted archive verification completed successfully.
+
 ## Release assets
 
 - `company-brain-starter-kit-v1.0.0.zip` — clean private workspace
