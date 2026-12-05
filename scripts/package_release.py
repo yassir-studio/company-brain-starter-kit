@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create release candidate ZIPs from an explicit reviewed path inventory."""
+"""Create stable release ZIPs from an explicit reviewed path inventory."""
 from pathlib import Path, PurePosixPath
 import hashlib
 import json
@@ -8,7 +8,7 @@ import zipfile
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.0.0-rc.1'
+VERSION = '1.0.0'
 DIST = ROOT / 'dist'
 INVENTORY = ROOT / 'scripts/release-inventory.json'
 

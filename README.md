@@ -4,7 +4,9 @@
 
 An open-source, local-first implementation kit by [Yassir Haouati](https://www.yassir.studio/) for founders, operators and AI-active teams. Turn existing documents and expertise into reviewed company Knowledge, reusable Skills, retained Memory, Guidance and source-linked context. Use your existing file-capable AI assistant to build and maintain the Brain in your own environment.
 
-**Release candidate:** `v1.0.0-rc.1` · MIT · Markdown + structured metadata · Offline Node tooling. The local workflows and fictional fixtures have mechanical test coverage. Named AI-client journeys, independent user pilots and Cervo native migration remain external acceptance gates.
+**Stable release:** `v1.0.0` · Free and open source under MIT · Markdown + structured metadata · Offline Node tooling. Maintainer-approved release acceptance recorded 29/29 successful remote tests, successful Codex and Claude Code journeys, and a successful independent founder/operator pilot. Cervo native import remains pending verification.
+
+**Download:** [Starter Kit v1.0.0](https://github.com/yassir-studio/company-brain-starter-kit/releases/download/v1.0.0/company-brain-starter-kit-v1.0.0.zip) · [Fictional example v1.0.0](https://github.com/yassir-studio/company-brain-starter-kit/releases/download/v1.0.0/company-brain-example-v1.0.0.zip) · [All GitHub releases](https://github.com/yassir-studio/company-brain-starter-kit/releases)
 
 ```mermaid
 flowchart LR
@@ -19,7 +21,7 @@ flowchart LR
 
 ## Quickstart
 
-1. Obtain the clean workspace archive (`company-brain-starter-kit-v1.0.0-rc.1.zip`) from the maintainer's release package. The separate fictional example archive is useful for safe exploration. A public GitHub release will be published after acceptance testing.
+1. Download the clean workspace archive (`company-brain-starter-kit-v1.0.0.zip`) from the stable release. The separate fictional example archive is useful for safe exploration. Verify the matching SHA-256 value in `checksums.sha256` before extraction.
 2. Extract into a private authorized folder. Install/use Node.js 22+; the bundled CLI runs offline with zero external runtime packages. Read the [Getting started guide](docs/getting-started.md) and [privacy guidance](docs/privacy-and-security.md).
 3. Open the extracted workspace in your existing file-capable assistant. Provide this instruction:
 
@@ -76,6 +78,7 @@ The export command above previews a package. Confirm in your own terminal only a
 | [Troubleshooting](docs/troubleshooting.md) | Recovery and safe support |
 | [Evaluation](evaluations/README.md) | Task scenarios and grading |
 | [Release process](docs/release-process.md) | Engineering and launch gates |
+| [v1.0.0 release notes](docs/release-notes-v1.0.0.md) | Stable assets, evidence and limitations |
 | [Research basis](docs/research-basis.md) | Selected scientific and engineering references |
 
 ## Requirements and boundaries

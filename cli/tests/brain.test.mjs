@@ -77,6 +77,82 @@ test('secret-pattern candidates are rejected',t=>{
   stage(root,'unsafe.md',meta,'# Synthetic unsafe example\n\npassword: abcdefghijklmno');
   assert.throws(()=>propose(root,'review/drafts/unsafe.md','brain/sources/unsafe.md'),/credential pattern/);
 });
+test('unsafe portable references are rejected throughout review and export',t=>{
+  const root=disposable(t);
+  const base=recordMeta(root,'sources/founder-interview.md');
+  const blocked=[
+    'https://reader:temporary@example.invalid/document',
+    'https://example.invalid/document?credential=synthetic-value-12345',
+    'https://example.invalid/document?access%255ftoken=synthetic-value-12345',
+    'https://example.invalid/document#credential=synthetic-value-12345',
+    'See https://example.invalid/document?page=2 and https://example.invalid/other?credential=synthetic-value-12345'
+  ];
+  for(const [i,reference] of blocked.entries()){
+    stage(root,`unsafe-reference-${i}.md`,{...base,revision:2,origin:{system:'synthetic',reference}});
+    assert.throws(()=>propose(root,`review/drafts/unsafe-reference-${i}.md`,'brain/sources/founder-interview.md'),/Unsafe portable URL/);
+  }
+  stage(root,'safe-reference.md',{...base,revision:2,origin:{system:'synthetic',reference:'https://example.invalid/document?page=2#section-1'}});
+  approveDraft(root,'review/drafts/safe-reference.md','brain/sources/founder-interview.md');
+  const preview=exportBrain(root,{all:true});
+  assert.ok(preview.metadata_disclosure.source_locators.some(x=>x.reference.includes('example.invalid')));
+  const out=exportAll(root);
+  assert.equal(verifyExport(out).valid,true);
+  fs.appendFileSync(path.join(out,'sources/founder-interview.md'),'\nhttps://example.invalid/document?credential=synthetic-value-12345\n');
+  assert.throws(()=>verifyExport(out),/Unsafe portable URL/);
+});
+test('export preview discloses accompanying identity and review metadata before confirmation',t=>{
+  const {root}=prepareFresh(t);
+  const preview=exportBrain(root,{all:true});
+  assert.equal(preview.metadata_disclosure.local_only,true);
+  assert.equal(preview.metadata_disclosure.authorization_required,true);
+  assert.equal(preview.metadata_disclosure.package_identity.owner,'owner');
+  assert.ok(preview.metadata_disclosure.review_metadata.some(x=>x.reviewer==='Synthetic test reviewer'));
+  assert.match(preview.notice,/Every package byte requires recipient authorization/);
+});
+test('new private directories request owner-only mode and existing roots are not rewritten',t=>{
+  if(process.platform==='win32'){
+    const root=disposable(t,false);
+    const p=cmd(root,'init','--name','Synthetic Studio','--owner','owner','--purpose','Task context','--use-case','Prepare one task');
+    assert.equal(p.status,0,p.stderr);
+    assert.match(p.stderr,/verify Windows ACLs/);
+    return;
+  }
+  const parent=disposable(t,false),root=path.join(parent,'new-workspace');
+  assert.equal(cmd(root,'init','--name','Synthetic Studio','--owner','owner','--purpose','Task context','--use-case','Prepare one task').status,0);
+  assert.equal(fs.statSync(root).mode&0o777,0o700);
+  assert.equal(fs.statSync(path.join(root,'brain')).mode&0o777,0o700);
+  assert.equal(fs.statSync(path.join(root,'brain/brain.yaml')).mode&0o777,0o600);
+  const existing=path.join(parent,'existing-workspace');fs.mkdirSync(existing,{mode:0o755});fs.chmodSync(existing,0o755);
+  const p=cmd(existing,'init','--name','Synthetic Studio','--owner','owner','--purpose','Task context','--use-case','Prepare one task');
+  assert.equal(p.status,0,p.stderr);assert.equal(fs.statSync(existing).mode&0o777,0o755);assert.match(p.stderr,/existing workspace directory/);
+});
+test('share-safe summary omits detailed identifiers and private paths',t=>{
+  const root=disposable(t);
+  const detailed=ok(root,'report');
+  const summary=ok(root,'summary');
+  assert.match(detailed,/restricted-simulation|[0-9a-f]{8}-[0-9a-f]{4}/);
+  assert.doesNotMatch(summary,/restricted-simulation|[0-9a-f]{8}-[0-9a-f]{4}|\.md/);
+  const parsed=JSON.parse(summary);assert.equal(parsed.counts.records,21);assert.deepEqual(parsed.error_categories,[]);assert.ok(!('brain_id' in parsed));
+});
+test('release build inputs and workflow controls are locked and reviewable',()=>{
+  const lock=JSON.parse(fs.readFileSync(path.join(R,'cli/package-lock.json'),'utf8'));
+  assert.equal(lock.lockfileVersion,3);assert.equal(lock.packages[''].version,'1.0.0');
+  for(const name of ['node_modules/typescript','node_modules/@types/node','node_modules/undici-types'])assert.match(lock.packages[name].integrity,/^sha512-/);
+  const workflow=fs.readFileSync(path.join(R,'.github/workflows/ci.yml'),'utf8');
+  assert.doesNotMatch(workflow,/uses:\s+[^\s@]+@v\d/);assert.match(workflow,/persist-credentials: false/);assert.match(workflow,/npm ci --ignore-scripts/);assert.match(workflow,/npm audit --ignore-scripts/);assert.match(workflow,/git diff --exit-code -- cli\/dist\/brain\.mjs/);assert.match(workflow,/check_release_inventory\.py/);
+  const review=fs.readFileSync(path.join(R,'docs/dependency-review.md'),'utf8');assert.match(review,/\| TypeScript \| 5\.8\.3/);assert.match(review,/\| @types\/node \| 22\.15\.3/);assert.match(review,/\| undici-types \| 6\.21\.0/);
+});
+test('private workspace defaults exclude outputs and custom evaluation material',()=>{
+  const ignore=fs.readFileSync(path.join(R,'templates/workspace/.gitignore'),'utf8');
+  assert.match(ignore,/^outputs\/$/m);assert.match(ignore,/^evaluations\/scenarios\/\*$/m);assert.match(ignore,/^!evaluations\/scenarios\/\.gitkeep$/m);
+  const agents=fs.readFileSync(path.join(R,'templates/workspace/AGENTS.md'),'utf8');assert.match(agents,/outputs\//);assert.match(agents,/share-safe (?:structural )?summary/);
+});
+test('stable verification documents distinguish historical and current evidence',()=>{
+  const engineering=fs.readFileSync(path.join(R,'docs/engineering-verification.md'),'utf8');
+  const notes=fs.readFileSync(path.join(R,'docs/release-notes-v1.0.0.md'),'utf8');
+  assert.match(engineering,/1\.0\.0/);assert.match(engineering,/29\/29/);assert.match(engineering,/security and privacy hardening/i);
+  assert.match(notes,/1\.0\.0-rc\.1/);assert.match(notes,/security and privacy hardening/i);
+});
 test('restricted source dependency blocks default export; confidential opt-in is explicit',t=>{const {root,src,k}=prepareFresh(t);const meta={...src,revision:2,classification:'confidential'};stage(root,'change-source.md',meta);approveDraft(root,'review/drafts/change-source.md','brain/sources/owner.md');assert.throws(()=>exportBrain(root,{all:true}),/outside permitted classification/);const preview=exportBrain(root,{all:true,'allow-confidential':true});assert.ok(preview.records.some(r=>r.classification==='confidential'));stage(root,'change-source2.md',{...meta,revision:3,classification:'restricted'});approveDraft(root,'review/drafts/change-source2.md','brain/sources/owner.md');assert.throws(()=>exportBrain(root,{all:true,'allow-confidential':true}),/outside permitted classification/)});
 test('export includes exact inventory, receipts and closure; excludes raw sources, drafts and restricted data',t=>{const root=disposable(t);write(root,'review/drafts/private-note.md','private draft simulation');const preview=exportBrain(root,{all:true});assert.equal(preview.records.length,20);assert.equal(preview.omitted_records,1);assert.throws(()=>exportBrain(root,{all:true,confirm:'wrong',out:'exports/wrong'}),/confirmation digest mismatch/);const out=exportAll(root);const v=verifyExport(out);assert.equal(v.records,20);assert.equal(v.cervo_compatibility,'pending-verification');assert.ok(!fs.existsSync(path.join(out,'example-evidence')));assert.ok(!fs.existsSync(path.join(out,'review/drafts')));assert.ok(!fs.existsSync(path.join(out,'knowledge/operations/restricted-simulation.md')));const m=JSON.parse(fs.readFileSync(path.join(out,'manifest.json'),'utf8'));assert.ok(m.files.some(f=>f.path.includes('review/receipts/')));assert.ok(m.files.some(f=>f.path==='skills/prepare-proposal/assets/proposal-outline.md'));assert.throws(()=>exportBrain(root,{all:true,confirm:preview.selection_digest,out:'exports/test-export'}),/already exists/)});
 test('selected export resolves recursive references and rejects restricted selection',t=>{const root=disposable(t);const p=exportBrain(root,{select:ids['prepare-proposal']});assert.ok(p.records.some(r=>r.id===ids['profile']));assert.ok(p.records.some(r=>r.id===ids['founder-interview']));assert.ok(p.records.some(r=>r.id===ids['guidance']));assert.ok(p.records.some(r=>r.id===ids['payroll-observation']));assert.ok(!p.records.some(r=>r.id===ids['restricted-simulation']));assert.throws(()=>exportBrain(root,{select:ids['restricted-simulation']}),/outside permitted classification/);const o=exportBrain(root,{select:ids['prepare-proposal'],confirm:p.selection_digest,out:'exports/selected'});assert.equal(verifyExport(path.join(root,o.path)).valid,true)});

@@ -2,7 +2,7 @@
 
 ## Requirements and safe location
 
-Use the clean workspace ZIP from the release candidate; the source repository is for maintainers. Extract into a private folder on an authorized device. Use a file-capable AI assistant with permission to read the folder and draft files. Node.js 22+ runs the bundled dependency-free CLI; the tested environment is Node 22.16.0 on Linux. Other OS/client versions require testing. Git is optional. You may explore the Markdown manually, but canonical review and deterministic validation in this release require the CLI.
+Use the clean `company-brain-starter-kit-v1.0.0.zip` workspace from the stable GitHub release; the source repository archive is for maintainers and audit. Verify its SHA-256 checksum, then extract it into a private folder on an authorized device. Archive extraction does not establish private host permissions: on Windows inspect Properties → Security and inherited ACLs; on POSIX use a private parent and verify owner-only access (for example `chmod 700` on a dedicated workspace you own). Review synchronization, backups and AI-client folder scope. The CLI requests owner-only modes for new private directories but never rewrites an existing directory's access policy. Use a file-capable AI assistant with permission to read the folder and draft files. Node.js 22+ runs the bundled dependency-free CLI; release packaging and archive verification run on Linux CI. Other operating systems and unrecorded client versions require testing. Git is optional. You may explore the Markdown manually, but canonical review and deterministic validation require the CLI.
 
 Keep original source material outside `brain/`; authorize only needed excerpts. Avoid adding secrets, signed links, personal data and restricted material to a broadly accessible workspace. The AI provider may process selected files remotely. Review the provider's settings and terms. Start with fictional data if uncertain.
 
@@ -17,7 +17,7 @@ node .starter-kit/brain.mjs init --name "Your company" --owner "Founder" --purpo
 node .starter-kit/brain.mjs validate
 ```
 
-Replace the values with your actual scope. A draft Brain with a missing-guidance warning is expected. The command creates `brain/brain.yaml` and private directories. Open this workspace with your authorized assistant and ask it to read `AGENTS.md` and `.starter-kit/skills/initialize-brain/SKILL.md`, then guide you through one first use case. If a client does not discover Skills automatically, explicitly provide those file paths. Client compatibility remains a live-test gate.
+Replace the values with your actual scope. A draft Brain with a missing-guidance warning is expected. The command creates `brain/brain.yaml` and private directories. Open this workspace with your authorized assistant and ask it to read `AGENTS.md` and `.starter-kit/skills/initialize-brain/SKILL.md`, then guide you through one first use case. If a client does not discover Skills automatically, explicitly provide those file paths. Maintainer-approved Codex and Claude Code journeys passed the stable acceptance protocol; other clients and configurations remain unverified.
 
 ## Review and first value
 

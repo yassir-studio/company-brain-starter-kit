@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "export_version": "1.0",
-  "kit_version": "1.0.0-rc.1",
+  "kit_version": "1.0.0",
   "native_cervo_status": "pending-verification",
   "verified": "local portable export and verification only",
   "native_fields": null,

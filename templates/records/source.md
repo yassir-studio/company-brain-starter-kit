@@ -12,7 +12,7 @@ recorded_at: "REPLACE-WITH-UTC-TIMESTAMP"
 source_refs: []
 relationships: []
 source_type: "document"
-origin: {"system":"REPLACE","reference":"REPLACE-WITH-SAFE-REFERENCE"}
+origin: {"system":"REPLACE","reference":"REPLACE-WITH-OPAQUE-LOCAL-REFERENCE"}
 captured_at: "REPLACE-WITH-UTC-TIMESTAMP"
 ---
 

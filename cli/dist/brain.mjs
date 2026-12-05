@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import readline from 'node:readline/promises';
 import { TextDecoder } from 'node:util';
-export const KIT_VERSION = '1.0.0-rc.1';
+export const KIT_VERSION = '1.0.0';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SCHEMAS = fs.existsSync(path.join(HERE, 'schemas')) ? path.join(HERE, 'schemas') : path.resolve(HERE, '../../schemas');
 const MAX_FILE = 256 * 1024, MAX_TOTAL = 20 * 1024 * 1024, MAX_FILES = 1000, MAX_SKILL_FILES = 50, MAX_SKILL_BYTES = 1024 * 1024;
@@ -49,7 +49,7 @@ function checkAbsolute(p) {
 function at(root, relative) { safeRelative(relative); return checkAbsolute(path.join(root, ...relative.split('/'))); }
 function ensureDir(p) {
     checkAbsolute(p);
-    fs.mkdirSync(p, { recursive: true });
+    fs.mkdirSync(p, { recursive: true, mode: 0o700 });
     if (!fs.lstatSync(p).isDirectory())
         fail(`Expected directory: ${p}`);
 }
@@ -329,12 +329,57 @@ function walk(root, relative = '', maxFiles = MAX_FILES, maxBytes = MAX_TOTAL) {
 }
 function entry(p, relative) { const b = readBytes(p); return { path: relative, sha256: sha(b), size: b.length }; }
 function digestFiles(entries) { return sha(JSON.stringify([...entries].sort((a, b) => sort(a.path, b.path)).map(e => [e.path, e.sha256, e.size]))); }
-function potentialSecret(s) { return /-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----|\bAKIA[0-9A-Z]{16}\b|\b(?:ghp_|github_pat_|sk-proj-|sk-live-|xox[baprs]-)[A-Za-z0-9_-]{12,}|\b(?:api[_-]?key|password|client[_-]?secret|access[_-]?token)\s*[:=]\s*["']?[A-Za-z0-9_./+@=-]{12,}/i.test(s); }
+function potentialSecret(s) { return /-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----|\bA(?:K|S)IA[0-9A-Z]{16}\b|\bAIza[0-9A-Za-z_-]{20,}\b|\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b|\b(?:bearer\s+|ghp_|github_pat_|sk-proj-|sk-live-|xox[baprs]-)[A-Za-z0-9_.-]{12,}|\b(?:api[_-]?key|password|client[_-]?secret|access[_-]?token|refresh[_-]?token)\s*[:=]\s*["']?[A-Za-z0-9_./+@=-]{12,}/i.test(s); }
+function decoded(s) {
+    let out = s;
+    for (let i = 0; i < 3; i++) {
+        try {
+            const next = decodeURIComponent(out);
+            if (next === out)
+                break;
+            out = next;
+        }
+        catch {
+            break;
+        }
+    }
+    return out;
+}
+const SAFE_URL_PARAMS = new Set(['anchor', 'doc', 'document', 'id', 'lang', 'locale', 'page', 'section', 'tab', 'version', 'view']);
+function paramName(s) { return decoded(s).normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+function validateUrl(raw) {
+    let u;
+    try {
+        u = new URL(raw);
+    }
+    catch {
+        fail('Unsafe portable URL; use an opaque local locator');
+    }
+    if (!['http:', 'https:'].includes(u.protocol) || u.username || u.password)
+        fail('Unsafe portable URL; use a non-credential-bearing reference');
+    for (const [name, value] of u.searchParams) {
+        const n = paramName(name), v = decoded(value);
+        if (!SAFE_URL_PARAMS.has(n) || potentialSecret(v))
+            fail('Unsafe portable URL parameter; use an opaque local locator');
+    }
+    const fragment = decoded(u.hash.slice(1));
+    if (potentialSecret(fragment) || /[?&=]/.test(fragment)) {
+        const params = new URLSearchParams(fragment.replace(/^\?/, ''));
+        if ([...params].some(([name, value]) => !SAFE_URL_PARAMS.has(paramName(name)) || potentialSecret(decoded(value))))
+            fail('Unsafe portable URL fragment; use an opaque local locator');
+    }
+}
+function validatePortableText(s) {
+    const matches = s.match(/https?:\/\/[^\s<>"'`]+/gi) ?? [];
+    for (const match of matches)
+        validateUrl(match.replace(/[),.;\]}]+$/, ''));
+}
 function safeContent(p) {
     const b = readBytes(p);
     const s = utf8(b, p);
     if (potentialSecret(s))
         fail(`Possible credential pattern in ${p}; inspect locally`);
+    validatePortableText(s);
     return s;
 }
 function targetKind(rel) {
@@ -384,8 +429,8 @@ export function unitFrom(abs, rel) {
         fail('Memory occurred_at follows recorded_at');
     if (kind === 'source' && meta.source_modified_at && meta.source_modified_at > meta.captured_at)
         fail('Source modified time follows capture');
-    if (kind === 'source' && /https?:\/\/[^\s]*[?&#](?:token|key|signature|sig|auth|access_token)=/i.test(meta.origin.reference))
-        fail('Use a safe source reference without signed URL credentials');
+    if (kind === 'source')
+        validatePortableText(meta.origin.reference);
     if (kind === 'guidance' && (meta.lifecycle !== 'active' || !['public', 'internal'].includes(meta.classification)))
         fail('Global guidance must be active and public/internal; put sensitive instructions in isolated workspaces');
     return { relative: rel, abs, kind, meta, files, digest: digestFiles(files) };
@@ -559,7 +604,17 @@ function requireClean(r) {
     if (r.errors.length)
         fail(`Validation blocked: ${r.errors.map(e => `${e.path}: ${e.message}`).join(' | ')}`);
 }
-function reportPublic(r) { return { schema_version: '1.0', kit_version: KIT_VERSION, as_of: r.today, brain_id: r.brain?.id ?? null, brain_lifecycle: r.brain?.lifecycle ?? null, counts: { records: r.units.length, approved: r.units.filter(u => u.receipt).length, current: r.units.filter(u => currentContext(u, r.today, r.units)).length, errors: r.errors.length, warnings: r.warnings.length }, errors: r.errors, warnings: r.warnings, records: r.units.map(u => ({ id: u.meta.id, type: u.kind, path: u.relative, revision: u.meta.revision, approved: !!u.receipt, digest: u.digest, current: currentContext(u, r.today, r.units) })) }; }
+function reportDetailed(r) { return { schema_version: '1.0', kit_version: KIT_VERSION, as_of: r.today, brain_id: r.brain?.id ?? null, brain_lifecycle: r.brain?.lifecycle ?? null, counts: { records: r.units.length, approved: r.units.filter(u => u.receipt).length, current: r.units.filter(u => currentContext(u, r.today, r.units)).length, errors: r.errors.length, warnings: r.warnings.length }, errors: r.errors, warnings: r.warnings, records: r.units.map(u => ({ id: u.meta.id, type: u.kind, path: u.relative, revision: u.meta.revision, approved: !!u.receipt, digest: u.digest, current: currentContext(u, r.today, r.units) })) }; }
+function reportSafe(r) { return { schema_version: '1.0', kit_version: KIT_VERSION, as_of: r.today, counts: { records: r.units.length, approved: r.units.filter(u => u.receipt).length, current: r.units.filter(u => currentContext(u, r.today, r.units)).length, errors: r.errors.length, warnings: r.warnings.length }, error_categories: [...new Set(r.errors.map(x => x.code))].sort(), warning_categories: [...new Set(r.warnings.map(x => x.code))].sort(), notice: 'Share-safe structural summary; detailed local diagnostics may contain private paths, identifiers and metadata.' }; }
+function warnStorage(root) {
+    if (process.platform === 'win32') {
+        console.error('Company Brain storage notice: verify Windows ACLs, sync, backup and AI-client access before adding private data.');
+        return;
+    }
+    const mode = fs.statSync(root).mode & 0o777;
+    if (mode & 0o077)
+        console.error('Company Brain storage warning: the existing workspace directory permits group or other access; review host permissions before adding private data.');
+}
 function init(root, opts) {
     checkAbsolute(root);
     if (!statMaybe(root))
@@ -569,9 +624,10 @@ function init(root, opts) {
     const name = required(opts, 'name'), owner = required(opts, 'owner'), purpose = required(opts, 'purpose'), use = required(opts, 'use-case');
     const brain = { schema_version: '1.0', id: crypto.randomUUID(), name: `${name} Company Brain`, brain_type: 'company', purpose, language: opts.language ?? 'en', company: { name, ...(opts.industry ? { industry: opts.industry } : {}) }, owner, lifecycle: 'draft', created_at: now(), first_use_case: use };
     requireSchema('brain', brain);
-    for (const d of ['brain/knowledge/company', 'brain/skills', 'brain/memory/decisions', 'brain/memory/observations', 'brain/memory/lessons', 'brain/sources', 'review/drafts', 'review/proposals', 'review/receipts', 'review/history', 'evaluations/scenarios', 'evaluations/results', 'exports'])
+    for (const d of ['brain/knowledge/company', 'brain/skills', 'brain/memory/decisions', 'brain/memory/observations', 'brain/memory/lessons', 'brain/sources', 'review/drafts', 'review/proposals', 'review/receipts', 'review/history', 'evaluations/scenarios', 'evaluations/results', 'exports', 'outputs', 'reports'])
         ensureDir(at(root, d));
     writeNew(at(root, 'brain/brain.yaml'), yaml(brain));
+    warnStorage(root);
     return brain;
 }
 function copyUnit(u, dest) {
@@ -728,7 +784,7 @@ function activation(root, confirmed) {
     if (!r.brain || !r.units.some(u => u.kind === 'guidance' && currentContext(u, r.today, r.units)) || !r.units.some(u => u.kind === 'knowledge' && currentContext(u, r.today, r.units)))
         fail('Activation requires approved current guidance and Knowledge');
     replace(at(root, 'brain/brain.yaml'), yaml({ ...r.brain, lifecycle: 'active' }));
-    return reportPublic(inspect(root));
+    return reportDetailed(inspect(root));
 }
 function exportPlan(root, opts) {
     const r = inspect(root);
@@ -791,7 +847,8 @@ function exportPlan(root, opts) {
 }
 export function exportBrain(root, opts) {
     const plan = exportPlan(root, opts);
-    const preview = { selection_digest: plan.selection_digest, scope: plan.scope, records: plan.records, files: plan.files, omitted_records: plan.r.units.filter(u => !plan.records.some(x => x.id === u.meta.id)).length, notice: 'Manifest and review metadata travel with selected intelligence. Inspect source references and Skill assets before export.' };
+    const selected = plan.r.units.filter(u => plan.records.some(x => x.id === u.meta.id));
+    const preview = { selection_digest: plan.selection_digest, scope: plan.scope, records: plan.records, files: plan.files, omitted_records: plan.r.units.filter(u => !plan.records.some(x => x.id === u.meta.id)).length, metadata_disclosure: { local_only: true, authorization_required: true, package_identity: { brain_id: plan.r.brain.id, name: plan.r.brain.name, company: plan.r.brain.company, owner: plan.r.brain.owner, purpose: plan.r.brain.purpose, first_use_case: plan.r.brain.first_use_case }, review_metadata: selected.map(u => ({ record_id: u.meta.id, path: u.relative, reviewer: u.receipt?.reviewer, reviewed_at: u.receipt?.reviewed_at })), source_locators: selected.filter(u => u.kind === 'source').map(u => ({ record_id: u.meta.id, path: u.relative, reference: u.meta.origin.reference })), noncurrent_records: selected.filter(u => !currentContext(u, plan.r.today, plan.r.units)).map(u => ({ record_id: u.meta.id, path: u.relative, effective_from: u.meta.effective_from ?? null, effective_until: u.meta.effective_until ?? null })) }, notice: 'Every package byte requires recipient authorization. Manifest identity, reviewer metadata, source locators, noncurrent records and selected assets travel with the export; inspect this local-only disclosure before confirming.' };
     if (!opts.confirm)
         return preview;
     if (opts.confirm !== plan.selection_digest)
@@ -899,7 +956,7 @@ function required(o, k) {
         fail(`Required --${k}`);
     return o[k];
 }
-const commands = { init: ['name', 'owner', 'purpose', 'use-case', 'language', 'industry'], validate: ['as-of'], health: ['as-of'], report: ['as-of'], index: ['as-of'], context: ['as-of', 'domain', 'include-confidential'], propose: ['from', 'to'], review: ['proposal', 'reviewer'], activate: [], export: ['select', 'all', 'allow-confidential', 'confirm', 'out'], 'verify-export': ['package'], 'score-evaluation': ['scenario', 'result'], version: [], uuid: [] };
+const commands = { init: ['name', 'owner', 'purpose', 'use-case', 'language', 'industry'], validate: ['as-of'], health: ['as-of'], report: ['as-of'], summary: ['as-of'], index: ['as-of'], context: ['as-of', 'domain', 'include-confidential'], propose: ['from', 'to'], review: ['proposal', 'reviewer'], activate: [], export: ['select', 'all', 'allow-confidential', 'confirm', 'out'], 'verify-export': ['package'], 'score-evaluation': ['scenario', 'result'], version: [], uuid: [] };
 const booleanFlags = new Set(['all', 'allow-confidential', 'include-confidential']);
 function parseArgs(args) {
     const cmd = args.shift() ?? 'help';
@@ -995,7 +1052,7 @@ async function main() {
             }
         }
         else {
-            output = { ...reportPublic(r), brain_digest: r.brain && r.errors.length === 0 ? brainDigest(r, root) : null };
+            output = cmd === 'summary' ? reportSafe(r) : { ...reportDetailed(r), brain_digest: r.brain && r.errors.length === 0 ? brainDigest(r, root) : null };
             if (r.errors.length)
                 process.exitCode = 1;
         }

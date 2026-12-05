@@ -2,9 +2,13 @@
 brain/
 review/
 evaluations/results/
+evaluations/scenarios/*
+!evaluations/scenarios/.gitkeep
 exports/
 inputs/
 evidence/
+outputs/
+reports/
 *.log
 .env
 .env.*

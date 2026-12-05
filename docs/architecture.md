@@ -1,4 +1,4 @@
-# Technical architecture — release candidate 1
+# Technical architecture — 1.0.0
 
 The public toolkit and private intelligence are distinct. The user-owned workspace is created by extracting the clean release. `brain/` contains a single Company Brain manifest, reviewed guidance, Knowledge, business Skills, typed Memory, source references and generated navigation. `review/` contains private drafts, proposal snapshots, review receipts and previous revisions. `evaluations/` stores scenarios and private results. `.starter-kit/` contains versioned implementation Skills, schemas, authoring templates and bundled CLI. `exports/` contains explicitly confirmed packages.
 
