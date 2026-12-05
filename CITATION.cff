@@ -4,7 +4,8 @@ title: "Company Brain Starter Kit"
 authors:
   - family-names: Haouati
     given-names: Yassir
-version: 1.0.0-rc.1
+version: 1.0.0
 date-released: 2026-12-05
 license: MIT
+repository-code: "https://github.com/yassir-studio/company-brain-starter-kit"
 url: "https://www.yassir.studio/"

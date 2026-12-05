@@ -1,6 +1,6 @@
 # Cervo adapter implementation reference (pending verification)
 
-The Starter Kit portable schema/export contract 1.0 (release candidate) is authoritative input. This file describes proposed native behavior. No native Cervo implementation has been executed or certified in this repository.
+The Starter Kit portable schema/export contract 1.0 is authoritative input. This file describes proposed native behavior. No native Cervo implementation has been executed or certified in this repository.
 
 | Artifact | Native destination | Transformation and acceptance |
 |---|---|---|

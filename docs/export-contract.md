@@ -1,6 +1,6 @@
 # Portable export contract 1.0
 
-The public schemas and this document define the exchange format. The CLI exports a directory, which the user may archive separately using their own safe tooling. No upload or live import takes place. Schema and export versions are `1.0`; toolkit version is `1.0.0-rc.1`; Cervo compatibility is `pending-verification`.
+The public schemas and this document define the exchange format. The CLI exports a directory, which the user may archive separately using their own safe tooling. No upload or live import takes place. Schema and export versions are `1.0`; toolkit version is `1.0.0`; Cervo compatibility is `pending-verification`.
 
 ## Layout
 
@@ -20,7 +20,7 @@ reports/validation.json
 reports/compatibility.json
 ```
 
-Brain manifest and current reviewed guidance accompany the package. Selected records include their source-reference targets, all explicit relationship targets, and required Skill context recursively. This may include archived, superseded or future-effective records; preserve lifecycle and applicability metadata. Active Brain exports require at least one current Knowledge record. `--all` means all allowed records, not every file in the workspace. Public/internal records are eligible; `--allow-confidential` enables confidential selection after inspection; restricted records remain excluded. A dependency outside the allowed scope blocks export rather than silently dropping a relationship. The preview lists actual member paths, record IDs, classifications, hashes, sizes and omission count. Review all contents and metadata. Changes invalidate confirmation. Export contains current canonical revisions and their receipts; historical revisions stored under `review/history` do not travel by default. Historical canonical policy records may travel. Raw evidence, live credentials, drafts, tooling, private evaluation outputs and caches remain outside the package.
+Brain manifest and current reviewed guidance accompany the package. Selected records include their source-reference targets, all explicit relationship targets, and required Skill context recursively. This may include archived, superseded or future-effective records; preserve lifecycle and applicability metadata. Active Brain exports require at least one current Knowledge record. `--all` means all allowed records, not every file in the workspace. Public/internal records are eligible; `--allow-confidential` enables confidential selection after inspection; restricted records remain excluded. A dependency outside the allowed scope blocks export rather than silently dropping a relationship. The preview lists actual member paths, record IDs, classifications, hashes, sizes and omission count, plus a local-only disclosure of manifest identity fields, reviewer metadata, source locators and noncurrent records. Every byte requires authorization for the intended recipient. If metadata is unsuitable, create a separately reviewed redacted revision or source record; silent post-review edits would invalidate exact digests and receipts. Changes invalidate confirmation. Export contains current canonical revisions and their receipts; historical revisions stored under `review/history` do not travel by default. Historical canonical policy records may travel. Raw evidence, live credentials, drafts, tooling, private evaluation outputs and caches remain outside the package.
 
 ## Exact digest algorithm
 
@@ -37,7 +37,7 @@ node .starter-kit/brain.mjs export --all --confirm DIGEST --out exports/company-
 node .starter-kit/brain.mjs verify-export --package exports/company-brain
 ```
 
-For a narrower selection use `--select UUID,UUID` with exact IDs; repeat the same flags when confirming. Run final confirmation yourself in an interactive terminal. Output directory must be new and under `exports/`. Use the preview again after any change. The schema version is pinned; future versions require explicit migration and conformance tests.
+For a narrower selection use `--select UUID,UUID` with exact IDs; repeat the same flags when confirming. Run final confirmation yourself in an interactive terminal after inspecting the full local-only disclosure and destination controls. Output directory must be new and under `exports/`. Use the preview again after any change. The schema version is pinned; future metadata-classification or redacted-receipt representations require an explicit compatibility decision rather than mutation of the 1.0 contract.
 
 ## Cervo integration boundary
 

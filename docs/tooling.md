@@ -7,6 +7,7 @@ Run from the private workspace root: `node .starter-kit/brain.mjs COMMAND [optio
 | init | `init --name "Acme" --owner "Founder" --purpose "Company context" --use-case "Proposal drafting"` (optional `--language en`, `--industry "Software"`) |
 | validate | `validate [--as-of YYYY-MM-DD]` |
 | health / report | `health`, `report` (same detailed structural report, includes `brain_digest` when clean) |
+| summary | `summary [--as-of YYYY-MM-DD]` (share-safe counts and generic finding categories; no paths, record IDs or digests) |
 | context | `context [--domain sales] [--as-of YYYY-MM-DD] [--include-confidential]` |
 | index | `index` regenerates `brain/index.md` for the current UTC day; optional `--as-of` is for explicit snapshot exploration |
 | propose | `propose --from review/drafts/my-record.md --to brain/knowledge/company/my-record.md` |
@@ -26,7 +27,7 @@ A proposal snapshots the candidate. It records the target, base digest, candidat
 
 ## Reports and warnings
 
-Structural checks cover schemas, duplicate IDs, source references, typed relationships, supersession cycles, memory locations, dates, required Skill context, review receipts, size limits, basic credential patterns, symlinks and unsafe paths. The `brain_digest` identifies the manifest plus record ID/revision/digest set. Reports expose file paths and IDs; keep them local. Warnings include review and retention dates reached or missing guidance in draft mode. Factual correctness, contradictions, approval authority, secrecy and AI output quality need human judgment. For read-only work `context` selects public/internal current records by domain plus dependencies, with warnings for unavailable dependencies. Check explicit task date. Rebuild index after review; treat a stale index as navigation only.
+Structural checks cover schemas, duplicate IDs, source references, typed relationships, supersession cycles, memory locations, dates, required Skill context, review receipts, size limits, credential patterns, portable URL policy, symlinks and unsafe paths. The `brain_digest` identifies the manifest plus record ID/revision/digest set. Detailed `validate`, `health` and `report` output exposes file paths and IDs; keep it local under ignored `reports/` if saved. Use `summary` for support sharing, then still inspect it before sending. Put generated deliverables in ignored `outputs/` and keep custom evaluation scenarios private. Warnings include review and retention dates reached or missing guidance in draft mode. Factual correctness, contradictions, approval authority, secrecy and AI output quality need human judgment. For read-only work `context` selects public/internal current records by domain plus dependencies, with warnings for unavailable dependencies. Check explicit task date. Rebuild index after review; treat a stale index as navigation only.
 
 ## Limits
 
