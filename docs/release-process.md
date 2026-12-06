@@ -18,7 +18,7 @@ The GitHub workflow pins official Actions to reviewed full commit SHAs, disables
 | Client experience | Actual named Codex and Claude Code versions, guided setup and independent E03/E07 tests |
 | User activation | Independent founder/operator completes a real accepted task and maintenance exercise |
 | Public claims | Release-specific features and evidence, actual known limitations, verified links |
-| Editorial/website | Version-matched PDF and screenshots, landing page, delivery, consent, accessibility, SEO and distribution readiness |
+| Editorial/website | Version-aligned documentation, video demonstration, screenshots, landing page, resource delivery, consent, accessibility, SEO and distribution readiness |
 | Cervo (separate) | Native authorized import, publication, idempotency and retrieval tests only for Cervo compatibility claims |
 
-Fix failed critical gates or narrow supported claims, then retest. Keep actual test output distinct from expected scenarios. Record platform, versions, artifact hashes, acceptance results and remaining blockers. Stable release files should use the approved version and match the PDF and delivery configuration. Keep prior stable files accessible for rollback.
+Fix failed critical gates or narrow supported claims, then retest. Keep actual test output distinct from expected scenarios. Record platform, versions, artifact hashes, acceptance results and remaining blockers. Stable release files should use the approved version and remain aligned with the repository documentation, video demonstration and resource delivery configuration. Keep prior stable files accessible for rollback.

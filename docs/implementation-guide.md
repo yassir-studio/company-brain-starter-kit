@@ -24,4 +24,4 @@ Run review on demand as business information changes, maintain the Brain through
 
 Use the local export contract to prepare a scoped package. Inspect classifications, dependencies and included review metadata. Cervo import is deferred; future native authorization and publication are distinct. See `cervo-migration.md`.
 
-The public PDF guide will be produced after real setup and client tests. This Markdown guide is the current engineering reference.
+This guide is the primary implementation reference for the Company Brain Starter Kit. The repository documentation, fictional company example and included implementation Skills support the complete implementation journey. An accompanying video demonstration provides a practical walkthrough.
